@@ -25,7 +25,7 @@ Sends the article, newsletter email, or YouTube video in the current browser tab
 2. Open Raycast and run `Add to Guide`
 3. Search for a guide and press `Enter`
 
-This starts a thread in T3 Code that writes the source into the guide. If the source doesn't show up, check the thread, because it may be waiting on a question.
+This starts a thread in T3 Code that writes the source into the guide. Once the message says `Sent to T3`, I can switch tabs or close the browser.
 
 **Other ways to use it:**
 
@@ -41,6 +41,17 @@ This starts a thread in T3 Code that writes the source into the guide. If the so
 ### What gets added
 
 One section per source, with a TL;DR, the full details, and action items when the source has real steps. YouTube sections also link to the matching times in the video. The source link is saved without tracking params.
+
+### When it finishes
+
+| Result | What I see |
+| --- | --- |
+| It worked and needs nothing from me | A Mac notification listing the guides, and the T3 thread settles itself |
+| It has a multiple-choice question | A pop-up on screen. After I answer, it keeps going |
+| I miss the pop-up | It closes after 9 minutes and the question moves to the T3 thread |
+| It needs something pasted, or something went wrong | No notification. The T3 thread stays open |
+
+If I pick `Leave it` for a source that's already saved, the thread settles without a notification.
 
 ### If it's already saved
 

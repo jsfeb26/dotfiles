@@ -27,7 +27,7 @@ The section must be identical in every guide:
 }
 
 export function buildPrompt(guides: string[], page: Page): string {
-  const target = targetLine(guides);
+  const target = `${targetLine(guides)}\n\nAsk me multiple-choice questions on screen. If this finishes cleanly, notify me and auto-settle this thread.`;
 
   if (isYouTubeVideo(page.url)) {
     // Without a transcript, the guide skill downloads its own from the link.
