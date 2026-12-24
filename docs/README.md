@@ -48,6 +48,19 @@ Run these in the terminal to work on several branches at once, each in its own f
 | [wtmerge](worktrees.md#wtmerge) | Merge one worktree and delete all the others |
 | [git rwt](worktrees.md#git-rwt) | Delete the worktrees Cursor left behind |
 
+## [Claude Code](claude-code.md)
+
+Run these in the terminal. Completion Sound is controlled inside Claude Code.
+
+| Tool | Use it to |
+| --- | --- |
+| [cc](claude-code.md#cc) | Start Claude Code with short, direct answers and no permission prompts |
+| [ccbrain](claude-code.md#ccbrain) | Start Claude Code in my second brain |
+| [ccdotfiles](claude-code.md#ccdotfiles) | Start Claude Code in these dotfiles |
+| [popus](claude-code.md#popus) | Ask Opus about whatever is on the clipboard |
+| [Other Launchers](claude-code.md#other-launchers) | Start Claude Code on Opus, or without permission checks |
+| [Completion Sound](claude-code.md#completion-sound) | Hear when Claude is done |
+
 ---
 
 ## Adding to These Docs
