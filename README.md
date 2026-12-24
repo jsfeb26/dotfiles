@@ -1,5 +1,7 @@
 # Dev Setup
 
+Already set up? See [what's set up here and how to use it](docs/README.md).
+
 1. Install xcode run `xcode-select --install`
 2. Download [1Password](https://1password.com/downloads/mac/) and setup another device on existing computer
 3. ~~[Create a Rosetta version of terminal](https://osxdaily.com/2020/11/18/how-run-homebrew-x86-terminal-apple-silicon-mac/)~~
