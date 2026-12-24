@@ -61,6 +61,23 @@ Run these in the terminal. Completion Sound is controlled inside Claude Code.
 | [Other Launchers](claude-code.md#other-launchers) | Start Claude Code on Opus, or without permission checks |
 | [Completion Sound](claude-code.md#completion-sound) | Hear when Claude is done |
 
+## [Terminal](terminal.md)
+
+Shortcuts that work at any terminal prompt.
+
+| Tool | Use it to |
+| --- | --- |
+| [Atuin](terminal.md#atuin) | Find a command I ran before |
+| [fzf](terminal.md#fzf) | Search for a file, folder, or `Tab` completion |
+
+## [Mac](mac.md)
+
+These run in the background.
+
+| Tool | Use it to |
+| --- | --- |
+| [Finicky](mac.md#finicky) | Open work links in Chrome and everything else in Dia |
+
 ---
 
 ## Adding to These Docs
