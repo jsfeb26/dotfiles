@@ -36,6 +36,18 @@ Run these in the terminal, inside a repo.
 | [gitstashd](git.md#gitstashd) | Delete stashes older than a month |
 | [Short Aliases](git.md#short-aliases) | Type less for common git commands |
 
+## [Worktrees](worktrees.md)
+
+Run these in the terminal to work on several branches at once, each in its own folder.
+
+| Tool | Use it to |
+| --- | --- |
+| [wtree](worktrees.md#wtree) | Open a branch in its own folder, ready to run |
+| [wtpr](worktrees.md#wtpr) | Open someone's PR in its own folder |
+| [wtdel](worktrees.md#wtdel) | Delete a worktree and its branch |
+| [wtmerge](worktrees.md#wtmerge) | Merge one worktree and delete all the others |
+| [git rwt](worktrees.md#git-rwt) | Delete the worktrees Cursor left behind |
+
 ---
 
 ## Adding to These Docs
