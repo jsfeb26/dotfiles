@@ -2,6 +2,11 @@ module.exports = {
   defaultBrowser: "dia",
   handlers: [
     {
+      // Any link opened from the Grok Bot app (connector OAuth flows redirect through other domains)
+      match: ({ opener }) => opener && opener.bundleId === "com.anysphere.sand",
+      browser: "Google Chrome",
+    },
+    {
       // All GitHub links
       match: /^https:\/\/github\.com\/.*$/,
       browser: "Google Chrome",
@@ -12,8 +17,8 @@ module.exports = {
       browser: "Google Chrome",
     },
     {
-      // All Ambient app environments as well as django admin
-      match: /^https?:\/\/.*ambient\.ai.*$/,
+      // Any URL containing "ambient"
+      match: /ambient/i,
       browser: "Google Chrome",
     },
     {
