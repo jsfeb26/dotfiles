@@ -9,6 +9,15 @@ Open Raycast and type the name.
 | Tool | Use it to |
 | --- | --- |
 | [Add to Guide](raycast.md#add-to-guide) | Save the article, newsletter, or video in the current browser tab to a guide in my second brain |
+| [GitHub Checkout PR Branch](raycast.md#github-checkout-pr-branch) | Check out the branch of the PR open in Chrome |
+| [Jira Create Branch](raycast.md#jira-create-branch) | Start a branch for the Jira ticket open in Chrome |
+| [GitHub Permalink to Claude Ref](raycast.md#github-permalink-to-claude-ref) | Point Claude Code at lines I copied a link to on GitHub |
+| [Switch Ambient Env](raycast.md#switch-ambient-env) | Open the current Ambient page in another environment |
+| [Toggle Localhost ↔ Product Staging](raycast.md#toggle-localhost--product-staging) | Open the current page on staging or localhost |
+| [Decode Query Params](raycast.md#decode-query-params) | Read the compressed query params in an Ambient URL |
+| [Login to ACS](raycast.md#login-to-acs) | Log in to ACS with a copied GraphQL request |
+| [Toggle NoTunes](raycast.md#toggle-notunes) | Stop Apple Music from opening by itself |
+| [Restart the Dock](raycast.md#restart-the-dock) | Fix a stuck Dock or Mission Control |
 
 ---
 

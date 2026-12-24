@@ -144,6 +144,15 @@ Host *
 - Integrate with 1Password CLI
   - 1Password -> Settings -> Developer
 
+#### Add Script Commands
+
+- In Raycast Settings -> Extensions, click the plus button, then `Add Script Directory`
+- Choose `~/dotfiles/raycast/script-commands`
+- For GitHub Checkout PR Branch, turn on View -> Developer -> `Allow JavaScript from Apple Events` in Chrome
+- For Decode Query Params, run `cd ~/dotfiles/raycast/nodeScripts && npm install`
+- For Login to ACS, create `~/dotfiles/.env` with `SSO_BASE_URL`, `GRAPHQL_DOMAIN`, and `LOGIN_URL`
+- Allow Raycast in System Settings -> Privacy & Security -> Accessibility, because some commands press keys
+
 #### Install Add to Guide Extension
 
 Sends the current browser tab (article, email, or YouTube video) to the guide skill in my second brain.
