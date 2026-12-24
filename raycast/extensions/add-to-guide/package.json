@@ -1,0 +1,36 @@
+{
+  "$schema": "https://www.raycast.com/schemas/extension.json",
+  "name": "add-to-guide",
+  "title": "Add to Guide",
+  "description": "Send the current browser tab to the guide skill in my second brain",
+  "icon": "icon.png",
+  "author": "jasonstinson",
+  "platforms": [
+    "macOS"
+  ],
+  "categories": [
+    "Productivity"
+  ],
+  "license": "MIT",
+  "commands": [
+    {
+      "name": "add-to-guide",
+      "title": "Add to Guide",
+      "description": "Pick a guide and add the current article, email, or video to it",
+      "mode": "view"
+    }
+  ],
+  "scripts": {
+    "build": "ray build",
+    "dev": "ray develop",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@raycast/api": "^2.18.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.5",
+    "@types/react": "^19.3.0",
+    "typescript": "^7.1.2"
+  }
+}

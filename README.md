@@ -142,6 +142,19 @@ Host *
 - Integrate with 1Password CLI
   - 1Password -> Settings -> Developer
 
+#### Install Add to Guide Extension
+
+Sends the current browser tab (article, email, or YouTube video) to the guide skill in my second brain.
+
+- Set these up first:
+  - Raycast Companion browser extension
+  - Dropbox, with the second brain vault synced
+  - T3 Code, opened once so it creates `~/.t3/bin/t3`, with the second brain vault added as a project
+- Run `cd ~/dotfiles/raycast/extensions/add-to-guide && npm install && npm run dev`
+- When it says `built extension successfully`, press `Ctrl + C`. The command stays in Raycast
+- Run `npm run dev` again after changing the code
+- If the vault or T3 path is different, update `src/config.ts`
+
 ### Configure iStat Menu
 
 - Get License Key from 1Password
