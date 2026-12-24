@@ -19,6 +19,23 @@ Open Raycast and type the name.
 | [Toggle NoTunes](raycast.md#toggle-notunes) | Stop Apple Music from opening by itself |
 | [Restart the Dock](raycast.md#restart-the-dock) | Fix a stuck Dock or Mission Control |
 
+## [Git](git.md)
+
+Run these in the terminal, inside a repo.
+
+| Tool | Use it to |
+| --- | --- |
+| [git pb](git.md#git-pb) | Push the current branch, with a rebase or force push if needed |
+| [git cob](git.md#git-cob) | Start a branch from `origin/main` |
+| [git z](git.md#git-z) | Go back to the previous branch |
+| [gitsb](git.md#gitsb) | Search for a branch and switch to it |
+| [git wb](git.md#git-wb) | Find which remote branches contain a commit |
+| [git discard](git.md#git-discard) | Clear out untracked files but keep a copy |
+| [git nuke](git.md#git-nuke) | Throw away unstaged changes and clear out untracked files |
+| [gitd](git.md#gitd) | Delete old local branches in bulk |
+| [gitstashd](git.md#gitstashd) | Delete stashes older than a month |
+| [Short Aliases](git.md#short-aliases) | Type less for common git commands |
+
 ---
 
 ## Adding to These Docs
