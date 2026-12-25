@@ -48,7 +48,7 @@ One section per source, with a TL;DR, the full details, and action items when th
 | --- | --- |
 | It worked and needs nothing from me | A Mac notification listing the guides, and the T3 thread settles itself. Click the notification to see the full message |
 | It has a multiple-choice question | A pop-up on screen. After I answer, it keeps going |
-| I miss the pop-up | It closes after 9 minutes and the question moves to the T3 thread |
+| I miss the pop-up | It closes after 20 minutes and the question moves to the T3 thread |
 | It needs something pasted, or something went wrong | No notification. The T3 thread stays open |
 
 If I pick `Leave it` for a source that's already saved, the thread settles without a notification.

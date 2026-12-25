@@ -47,7 +47,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, UNUserNotificationCent
         }
         center.requestAuthorization(options: [.alert]) { granted, error in
             guard granted else {
-                self.fail(error?.localizedDescription ?? "Notifications are turned off for Add to Guide.")
+                self.fail(error?.localizedDescription ?? "Notifications are turned off for Add to Guide Notifications.")
             }
             let content = UNMutableNotificationContent()
             content.title = title
