@@ -164,6 +164,7 @@ Sends the current browser tab (article, email, or YouTube video) to the guide sk
 - Run `cd ~/dotfiles/raycast/extensions/add-to-guide && npm install && npm run dev`
 - When it says `built extension successfully`, press `Ctrl + C`. The command stays in Raycast
 - Run `npm run dev` again after changing the code
+- Run `./notifier/build.sh` from the same folder, then allow notifications when macOS asks. Without this step, notifications and pop-up questions use the plain Script Editor look
 - If the vault or T3 path is different, update `src/config.ts`
 
 ### Configure iStat Menu
