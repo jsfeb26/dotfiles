@@ -19,10 +19,10 @@ function isGmail(url: string): boolean {
 export type Target = { guide?: string; isNewGuide?: boolean; topic?: string; isNewTopic?: boolean };
 
 function targetLines({ guide, isNewGuide, topic, isNewTopic }: Target): string {
-  if (!guide) return "Use the guide skill to add this source. I didn't pick a guide or topic, so choose them for me.";
+  if (!guide) return "Use the guide skill to add this source. I didn't pick a guide, so choose it for me. Then let me pick the topic.";
   if (isNewGuide) {
     return `Use the guide skill to add this source to a new guide: ${guide}
-I didn't pick from the existing guides, so check whether one already fits before you create it.`;
+I didn't pick from the existing guides, so check whether one already fits before you create it. Then let me pick the topic.`;
   }
   const topicLine = !topic
     ? "I didn't pick a topic, so choose it for me."

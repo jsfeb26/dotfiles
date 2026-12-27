@@ -32,7 +32,7 @@ This starts a thread in T3 Code that saves the source to the guide. Once the mes
 
 | To | Do this |
 | --- | --- |
-| Let the skill choose the guide and topic | Press `Enter` on `Let the Skill Choose`, the first guide option |
+| Let the skill choose the guide | Press `Enter` on `Let the Skill Choose`, the first guide option. A pop-up then asks for the topic |
 | Let the skill choose only the topic | Pick a guide, then press `Enter` on `Let the Skill Choose` |
 | Create a new topic | Pick a guide, type the topic's name, and pick `Create new topic` |
 | Create a new guide | Type its name and pick `Create new guide` |
@@ -45,17 +45,19 @@ One file per source, in the guide's folder. It has a TL;DR, the full details, an
 
 ### When it asks me something
 
-It only asks when it isn't sure. If one guide or topic is the clear fit, it uses it and the notification says which.
+It asks about the guide first, then the topic, in separate pop-ups. It only asks about the guide when it isn't sure.
 
 | When | It asks |
 | --- | --- |
+| I let it choose the guide, or create a guide but switch to an existing one | Which topic in that guide. It lists every topic, plus `Let the skill choose` and `Add a new topic` |
+| I press `Choose a different guide` on a topic question | Which guide, including the option to create a new one. Then the topic again |
 | Several guides or topics could fit | Which one, with the best marked as recommended |
 | No guide fits | Whether to use the closest one or create a new one |
 | No topic fits | Whether to add a new topic. A topic I type myself is added without asking |
 | I create a guide, but an existing one fits | Whether I'm sure, so I don't end up with too many guides |
 | I create a guide that nothing covers | What its first topic should be |
 
-Guide and topic questions also have `Suggest something else` and `Type my own`.
+Topic questions show the chosen guide at the top. When it suggests guides or topics, there's also `Suggest something else` and `Type my own`.
 
 ### When it finishes
 

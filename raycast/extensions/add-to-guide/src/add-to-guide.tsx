@@ -207,7 +207,7 @@ export default function Command() {
       <List.Item
         key="any-guide"
         title="Let the Skill Choose"
-        subtitle="Asks if it isn't sure"
+        subtitle="Asks if it isn't sure, then you pick the topic"
         icon={Icon.Wand}
         actions={sendActions({})}
       />
