@@ -86,7 +86,13 @@ wtdel() {
 
     # Ask about branch deletion
     local delete_branches
-    delete_branches=$(gum choose "Delete worktrees only" "Delete worktrees + branches")
+    delete_branches=$(gum choose "Delete worktrees only" "Delete worktrees + branches" "Cancel")
+
+    # Esc and Ctrl+C return nothing, so only continue on an explicit delete choice
+    if [[ "$delete_branches" != "Delete worktrees"* ]]; then
+      echo "Cancelled."
+      return 0
+    fi
 
     # CD to main repo first
     cd "$repo_root" || return 1
@@ -153,22 +159,18 @@ wtdel() {
     target_branch="$branch"
   fi
 
-  # Confirm if deleting current worktree (no explicit branch provided)
-  local delete_branch_choice="Delete worktrees only"
-  if [[ -z "$branch" ]]; then
-    echo "Worktree: $(basename "$target_path")"
-    echo "Branch: ${target_branch}"
-    echo ""
-    
-    delete_branch_choice=$(gum choose "Delete worktree only" "Delete worktree + branch" "Cancel")
-    
-    if [[ "$delete_branch_choice" == "Cancel" ]]; then
-      echo "Cancelled."
-      return 0
-    fi
-  else
-    # Explicit branch provided - ask about branch deletion
-    delete_branch_choice=$(gum choose "Delete worktree only" "Delete worktree + branch")
+  # Confirm, and ask about branch deletion
+  echo "Worktree: $(basename "$target_path")"
+  echo "Branch: ${target_branch}"
+  echo ""
+
+  local delete_branch_choice
+  delete_branch_choice=$(gum choose "Delete worktree only" "Delete worktree + branch" "Cancel")
+
+  # Esc and Ctrl+C return nothing, so only continue on an explicit delete choice
+  if [[ "$delete_branch_choice" != "Delete worktree"* ]]; then
+    echo "Cancelled."
+    return 0
   fi
 
   # CD to main repo before deleting

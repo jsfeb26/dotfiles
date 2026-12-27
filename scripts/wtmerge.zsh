@@ -5,14 +5,16 @@
 #
 # This function does the following:
 #   1. Verifies that the branch to merge (branch-to-keep) exists as an active worktree.
-#   2. Checks for uncommitted changes in that worktree:
+#   2. Lists the worktrees that will be deleted and asks before changing anything.
+#   3. Checks for uncommitted changes, including new files, in the worktree to merge:
 #        - If changes exist, it attempts to stage and commit them.
 #        - It gracefully handles the situation where there are no changes.
-#   3. Switches the current (main) worktree to the "main" branch.
-#   4. Merges the specified branch into main, with proper error checking.
-#   5. Uses "git worktree list" to retrieve all active worktrees (under ~/dev
+#   4. Switches the current (main) worktree to the "main" branch.
+#   5. Merges the specified branch into main, with proper error checking.
+#   6. Uses "git worktree list" to retrieve all active worktrees (under ~/dev
 #      and matching the naming pattern) and removes them.
-#   6. Deletes each branch that was created for a worktree (skipping "main").
+#   7. Deletes each branch that was created for a worktree (skipping "main").
+# Uses gum for the confirmation.
 wtmerge() {
   # Allow zero args for cleanup-only mode
   if [ $# -eq 0 ]; then
@@ -51,13 +53,13 @@ wtmerge() {
     fi
   done < <(git worktree list)
 
+  local branch_to_keep="$1"
+  local commit_message="$2"
+  local target_worktree=""
+
   # Skip merge steps if in cleanup mode
   if [ $# -eq 2 ]; then
-    local branch_to_keep="$1"
-    local commit_message="$2"
-
     # Check target branch exists...
-    local target_worktree=""
     # Slashes are flattened to dashes in worktree directory names (see wtree)
     for wt in "${worktrees[@]}"; do
       if [[ "$wt" == "$worktree_parent/${repo_name}-${branch_to_keep//\//-}" ]]; then
@@ -70,10 +72,39 @@ wtmerge() {
       echo "Error: No active worktree found for branch '${branch_to_keep}'."
       return 1
     fi
+  fi
 
-    # Step 1: In the target worktree, check for uncommitted changes.
+  if [[ ${#worktrees[@]} -eq 0 ]]; then
+    echo "No worktrees found to delete."
+    return 0
+  fi
+
+  # Ask before changing anything, and point out work that would be lost.
+  local note changes
+  echo "These worktrees and their branches will be deleted:"
+  for wt in "${worktrees[@]}"; do
+    note=""
+    if [[ "$wt" == "$target_worktree" ]]; then
+      note=" (merged first)"
+    else
+      changes=$(git -C "$wt" status --porcelain --untracked-files=normal) || note=" (couldn't check for uncommitted changes)"
+      [[ -n "$changes" ]] && note=" (UNCOMMITTED CHANGES WILL BE LOST)"
+    fi
+    echo "  $(basename "$wt")${note}"
+  done
+  if ! gum confirm --default=false "Continue?"; then
+    echo "Cancelled. Nothing was changed."
+    return 0
+  fi
+
+  if [ $# -eq 2 ]; then
+    # Step 1: In the target worktree, check for uncommitted changes, including new files.
     echo "Checking for uncommitted changes in worktree for branch '${branch_to_keep}'..."
-    if ! ( cd "$target_worktree" && git diff --quiet && git diff --cached --quiet ); then
+    if ! changes=$(git -C "$target_worktree" status --porcelain --untracked-files=normal); then
+      echo "Error: Couldn't check for uncommitted changes in branch '${branch_to_keep}'. Aborting merge."
+      return 1
+    fi
+    if [[ -n "$changes" ]]; then
       echo "Changes detected in branch '${branch_to_keep}'. Attempting auto-commit..."
       if ! ( cd "$target_worktree" &&
               git add . &&

@@ -54,7 +54,7 @@ Deletes a worktree, and its branch if I want, then moves me back to the main rep
 
 1. Commit or copy anything worth keeping. **Uncommitted changes are deleted without a warning**
 2. Run `wtdel` inside the worktree
-3. Pick `Delete worktree only`, `Delete worktree + branch`, or `Cancel`
+3. Pick `Delete worktree only` or `Delete worktree + branch`. To back out, pick `Cancel` or press `Esc`
 
 **Other ways to use it:**
 
@@ -62,10 +62,6 @@ Deletes a worktree, and its branch if I want, then moves me back to the main rep
 | --- | --- |
 | Delete a worktree from anywhere in the repo | `wtdel <branch>` |
 | Pick several to delete | `wtdel -a`, then `Space` to select and `Enter` to confirm |
-
-### How to cancel
-
-Pressing `Esc` when it asks about the branch **still deletes the worktree**. To back out, run `wtdel` inside the worktree and pick `Cancel`. `wtdel <branch>` has no `Cancel` option. With `wtdel -a`, press `Esc` in the first list, before it asks about branches.
 
 [Code](../scripts/wtdel.zsh)
 
@@ -77,9 +73,9 @@ Merges one worktree's branch into the current branch, then deletes **every** wor
 
 **How to use it:**
 
-1. In the worktree I'm keeping, commit everything
-2. Go to the main repo folder and switch to `main`
-3. Run `wtmerge <branch-to-keep> "commit message"`
+1. Go to the main repo folder and switch to `main`
+2. Run `wtmerge <branch-to-keep> "commit message"`
+3. Check the list of worktrees it will delete, then pick `Yes`
 
 **Other ways to use it:**
 
@@ -89,7 +85,7 @@ Merges one worktree's branch into the current branch, then deletes **every** wor
 
 ### What gets lost
 
-It doesn't ask first, and it deletes the other worktrees even if they have uncommitted changes or unmerged commits. In the worktree I'm keeping, it commits changes to tracked files for me, but if the only changes are new files, it misses them and they're deleted.
+In the worktree I'm keeping, it commits everything for me before merging, including new files. The other worktrees are deleted even if they have uncommitted changes or unmerged commits. The list marks the ones with uncommitted changes, but not the ones with unmerged commits.
 
 If the merge has conflicts, it stops before deleting anything.
 
