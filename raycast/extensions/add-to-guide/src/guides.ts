@@ -1,24 +1,24 @@
-import { readdirSync } from "fs";
-import { basename, dirname } from "path";
+import { existsSync, readdirSync, readFileSync } from "fs";
+import { join } from "path";
 import { GUIDES_DIR } from "./config";
 
-export type Guide = {
-  /** Path inside the guides folder, without .md (e.g. "Health/Mental Health") */
-  id: string;
-  name: string;
-  folder?: string;
-  /** A topic folder's routing file (e.g. Health/Health.md). The guide skill picks the guide inside it. */
-  isTopicFolder: boolean;
-};
+export type Topic = { name: string; scope: string };
+export type Guide = { name: string; topics: Topic[] };
 
+/** Each guide is a folder with an index file of the same name. */
 export function listGuides(dir = GUIDES_DIR): Guide[] {
-  return readdirSync(dir, { recursive: true, encoding: "utf8" })
-    .filter((path) => path.endsWith(".md") && !path.split("/").some((part) => part.startsWith(".")))
-    .map((path) => {
-      const id = path.slice(0, -".md".length);
-      const name = basename(id);
-      const folder = dirname(id) === "." ? undefined : dirname(id);
-      return { id, name, folder, isTopicFolder: folder !== undefined && basename(folder) === name };
-    })
+  return readdirSync(dir, { withFileTypes: true })
+    .filter((entry) => entry.isDirectory() && existsSync(indexPath(dir, entry.name)))
+    .map(({ name }) => ({ name, topics: parseTopics(readFileSync(indexPath(dir, name), "utf8")) }))
     .sort((a, b) => a.name.localeCompare(b.name));
+}
+
+function indexPath(dir: string, guide: string): string {
+  return join(dir, guide, `${guide}.md`);
+}
+
+/** Reads the lines under "## Topics", such as "- **Hair Health:** hair loss, regrowth, and graying". */
+function parseTopics(index: string): Topic[] {
+  const section = index.split(/^## Topics$/m)[1]?.split(/^## /m)[0] ?? "";
+  return [...section.matchAll(/^- \*\*(.+?):?\*\*:?[ \t]*(.*)$/gm)].map(([, name, scope]) => ({ name, scope }));
 }
