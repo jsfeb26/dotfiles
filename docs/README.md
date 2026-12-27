@@ -77,6 +77,7 @@ These run in the background.
 | Tool | Use it to |
 | --- | --- |
 | [Finicky](mac.md#finicky) | Open work links in Chrome and everything else in Dia |
+| [Superwhisper Backup](mac.md#superwhisper-backup) | Keep every Superwhisper recording in Dropbox without filling up my Mac |
 
 ---
 

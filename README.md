@@ -167,6 +167,18 @@ Sends the current browser tab (article, email, or YouTube video) to the guide sk
 - Run `./notifier/build.sh` from the same folder, then allow notifications when macOS asks. Without this step, notifications and pop-up questions use the plain Script Editor look
 - If the vault or T3 path is different, update `src/config.ts`
 
+### Superwhisper Backup
+
+Copies Superwhisper recordings to Dropbox every Sunday. [How it works](docs/mac.md#superwhisper-backup)
+
+- Set these up first:
+  - Dropbox, signed in, with its folder at `~/Dropbox`
+  - [Superwhisper](https://superwhisper.com), opened once
+- In Superwhisper, go to Settings -> Application and set `Keep recordings for` to `6 months`
+- Run `~/dotfiles/scripts/superwhisper-backup/install.sh`
+- When macOS asks, allow Superwhisper Backup to access the folder
+- Run `tail ~/Library/Logs/superwhisper-backup.log`. The last line should say `OK`
+
 ### Configure iStat Menu
 
 - Get License Key from 1Password
