@@ -12,7 +12,7 @@ import {
 } from "@raycast/api";
 import { useEffect, useRef, useState } from "react";
 import { type Guide, listGuides } from "./guides";
-import { buildPrompt, hasTranscript, isYouTubeVideo, type Page, type Target, targetLabel } from "./prompt";
+import { buildPrompt, hasTranscript, isYouTubeVideo, type Page, promptText, type Target, targetLabel } from "./prompt";
 import { startThread } from "./t3";
 import { cleanUrl } from "./url";
 
@@ -68,7 +68,7 @@ async function run(tab: Tab | undefined, target: Target, mode: Mode): Promise<bo
         ? " (with transcript)"
         : " (link only, no transcript in browser)";
     if (mode === "copy") {
-      await Clipboard.copy(prompt);
+      await Clipboard.copy(promptText(prompt));
     } else {
       toast.title = "Starting T3 thread";
       await startThread(`Add to ${label || "guide"}: ${tab.title ?? tab.url}`, prompt);
