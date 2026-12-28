@@ -140,8 +140,6 @@ curl -fsSL https://app.factory.ai/cli | sh # factory (droid)
 printf "\e[42m Installing Claude Code \e[0m\n"
 # native install to avoid multiple instances based on which node version
 curl -fsSL https://claude.ai/install.sh | bash
-# Create the config dir up front so the custom-commands symlink below works
-mkdir -p ~/.claude
 
 printf "\e[42m Installing Bun \e[0m\n"
 curl -fsSL https://bun.com/install | bash
@@ -173,26 +171,24 @@ printf "\e[42m Symlinking Profiles \e[0m\n"
 [ ! -e ~/.zshrc ] || rm ~/.zshrc
 [ ! -e ~/.vimrc ] || rm ~/.vimrc
 [ ! -e ~/.gitconfig ] || rm ~/.gitconfig
-[ ! -e ~/.gitconfig_global ] || rm ~/.gitconfig_global
+[ ! -e ~/.config/git/ignore ] || rm ~/.config/git/ignore
 [ ! -e ~/.tmux.conf ] || rm ~/.tmux.conf
 [ ! -e ~/.tmux.conf.local ] || rm ~/.tmux.conf.local
 [ ! -e ~/iterm ] || rm -rf ~/iterm
 [ ! -e ~/.config/starship.toml ] || rm -rf ~/.config/starship.toml
 [ ! -e ~/.finicky.js ] || rm -rf ~/.finicky.js
-[ ! -e ~/.claude/custom-commands ] || rm -rf ~/.claude/custom-commands
 
 ln -s ~/dotfiles/profiles/.zshrc ~/
 ln -s ~/dotfiles/profiles/.vimrc ~/
 ln -s ~/dotfiles/profiles/.gitconfig ~/
-ln -s ~/dotfiles/profiles/.gitconfig_global ~/
+# git reads ~/.config/git/ignore in every repo by default
+mkdir -p ~/.config/git
+ln -s ~/dotfiles/profiles/.gitignore_global ~/.config/git/ignore
 ln -s ~/dotfiles/profiles/.tmux.conf ~/
 ln -s ~/dotfiles/profiles/.tmux.conf.local ~/
 ln -s ~/dotfiles/profiles/iterm ~/
 ln -s ~/dotfiles/.config/starship.toml ~/.config/
 ln -s ~/dotfiles/profiles/.finicky.js ~/
-ln -s ~/dotfiles/claude/custom-commands ~/.claude/custom-commands
-
-cp ~/dotfiles/claude/custom-commands/.labs.example ~/.claude/custom-commands/.labs
 
 figlet "Great Success!!!"
 

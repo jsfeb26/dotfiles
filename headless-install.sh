@@ -239,8 +239,6 @@ command -v uv >/dev/null 2>&1 || \
 banner "Installing Claude Code"
 # native install to avoid multiple instances based on which node version
 command -v claude >/dev/null 2>&1 || curl -fsSL https://claude.ai/install.sh | bash
-# Create the config dir up front so the custom-commands symlink below works
-mkdir -p "$HOME/.claude"
 
 # =========================== vim-plug =======================================
 
@@ -263,7 +261,7 @@ command -v nvim >/dev/null 2>&1 && nvim +PlugInstall +qall
 # throwaway file instead of dirtying profiles/.zshrc in the repo.
 
 banner "Symlinking profiles"
-mkdir -p "$HOME/.config"
+mkdir -p "$HOME/.config/git"
 
 # .zshrc calls `starship init` and `fzf --zsh` near the top but only adds
 # ~/.local/bin to PATH much further down (line ~148). On macOS that's fine —
@@ -292,13 +290,11 @@ ZSHENV
 
 link "$DOTFILES/profiles/.zshrc"            "$HOME/.zshrc"
 link "$DOTFILES/profiles/.vimrc"            "$HOME/.vimrc"
-link "$DOTFILES/profiles/.gitignore_global" "$HOME/.gitignore_global"
+# git reads ~/.config/git/ignore in every repo by default
+link "$DOTFILES/profiles/.gitignore_global" "$HOME/.config/git/ignore"
 link "$DOTFILES/profiles/.tmux.conf"        "$HOME/.tmux.conf"
 link "$DOTFILES/profiles/.tmux.conf.local"  "$HOME/.tmux.conf.local"
 link "$DOTFILES/.config/starship.toml"      "$HOME/.config/starship.toml"
-link "$DOTFILES/claude/custom-commands"     "$HOME/.claude/custom-commands"
-
-cp "$DOTFILES/claude/custom-commands/.labs.example" "$HOME/.claude/custom-commands/.labs"
 
 # No symlink or chmod needed for scripts/: .zshrc sources the .zsh ones and
 # .gitconfig aliases call the .sh ones by absolute path, and git already carries

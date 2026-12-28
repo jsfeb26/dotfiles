@@ -7,7 +7,6 @@
 - [ccdotfiles](#ccdotfiles)
 - [popus](#popus)
 - [Other Launchers](#other-launchers)
-- [Completion Sound](#completion-sound)
 
 ## cc
 
@@ -82,28 +81,3 @@ Other ways to start Claude Code in the current folder. None of them use the writ
 | `ccdanger` | Default | Skipped |
 
 [Code](../profiles/.zshrc)
-
-## Completion Sound
-
-Plays a sound when Claude Code finishes responding.
-
-**Why:** Lets me work on something else without checking whether Claude is done.
-
-**How to use it:** In Claude Code, run `/notify on` or `/notify off`. Run `/notify` to see whether it's on. The setting applies to every session.
-
-**Other ways to use it:**
-
-| To | Do this |
-| --- | --- |
-| Hear a spoken summary instead of a ping | Add `CLAUDE_NOTIFY_MODE=speak` to `claude/custom-commands/.labs`, along with the OpenAI and ElevenLabs keys |
-
-Spoken summaries send my last message to OpenAI, which shortens it to a few words. ElevenLabs then reads it aloud.
-
-### If there's no sound
-
-1. Run `/notify` to check that it's on
-2. Check that the `Stop` hook in `~/.claude/settings.json` runs `~/.claude/custom-commands/play.sh`
-
-The hook and the `/notify` command live in `~/.claude`, not in these dotfiles, so a new machine won't have them.
-
-[Code](../claude/custom-commands/play.sh)

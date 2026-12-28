@@ -50,7 +50,7 @@ Run these in the terminal to work on several branches at once, each in its own f
 
 ## [Claude Code](claude-code.md)
 
-Run these in the terminal. Completion Sound is controlled inside Claude Code.
+Run these in the terminal.
 
 | Tool | Use it to |
 | --- | --- |
@@ -59,7 +59,6 @@ Run these in the terminal. Completion Sound is controlled inside Claude Code.
 | [ccdotfiles](claude-code.md#ccdotfiles) | Start Claude Code in these dotfiles |
 | [popus](claude-code.md#popus) | Ask Opus about whatever is on the clipboard |
 | [Other Launchers](claude-code.md#other-launchers) | Start Claude Code on Opus, or without permission checks |
-| [Completion Sound](claude-code.md#completion-sound) | Hear when Claude is done |
 
 ## [Terminal](terminal.md)
 
