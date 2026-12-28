@@ -2,6 +2,8 @@
 
 Already set up? See [what's set up here and how to use it](docs/README.md).
 
+Only need Claude Code, Codex and T3 Code? Use [Mac Studio for Coding](#mac-studio-for-coding) instead of the steps below.
+
 1. Install xcode run `xcode-select --install`
 2. Download [1Password](https://1password.com/downloads/mac/) and setup another device on existing computer
 3. ~~[Create a Rosetta version of terminal](https://osxdaily.com/2020/11/18/how-run-homebrew-x86-terminal-apple-silicon-mac/)~~
@@ -237,6 +239,65 @@ Copies Superwhisper recordings to Dropbox every Sunday. [How it works](docs/mac.
   ![Home Inventory Settings](settings/home-inventory-settings.png)
 - Run by double clicking `~/dotfiles/installers/Send-to-Home-Inventory.workflow`
 - Run `git co settings`
+
+---
+
+## Mac Studio for Coding
+
+Optional. Installs only what Claude Code, Codex and T3 Code need, so this Mac can run agents while I control them from another Mac. It skips `osx-install.sh` and every other app. Not tested on a new Mac yet.
+
+### 1. Install the tools
+
+- Use the same macOS username as the other Mac
+- Run `xcode-select --install`
+- Follow [Github add SSH Key](#github-add-ssh-key). Use `open -e` where it says `code`, because VSCode isn't installed
+- Install [Homebrew](https://brew.sh) and run the "Next steps" commands it prints
+- Run these, then open a new terminal:
+
+```bash
+touch ~/.zshrc # some installers below add their paths to it
+brew install git gh jq python3 diff-so-fancy
+curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.1/install.sh | bash
+curl -fsSL https://bun.com/install | bash
+curl -LsSf https://astral.sh/uv/install.sh | sh
+curl -fsSL https://claude.ai/install.sh | bash
+curl -fsSL https://chatgpt.com/codex/install.sh | sh
+```
+
+- Run these in the new terminal:
+
+```bash
+nvm install 24 && nvm alias default 24
+corepack enable pnpm
+npm install -g @owloops/claude-powerline
+
+git clone git@github.com:jsfeb26/dotfiles.git ~/dotfiles
+mkdir -p ~/dev ~/.config/git
+ln -sf ~/dotfiles/profiles/.gitconfig ~/
+ln -sf ~/dotfiles/profiles/.gitignore_global ~/.config/git/ignore
+gh auth login
+```
+
+- Run `command -v bun claude codex`. It should print three paths. If `bun` is missing, the Damage Control hooks can't block anything
+
+### 2. Set up Claude Code and Codex
+
+- Follow [Claude Code and Codex](#claude-code-and-codex)
+- Run `claude auth login` and `codex login`. Agents use the logins on the Mac they run on
+
+### 3. Set up T3 Code
+
+- Install the same version as the other Mac (nightly) from the [download page](https://t3.codes/download) and open it once. That also sets up the `t3` command
+- Go to Settings -> Sharing & access, sign in with the same T3 account and turn on T3 Connect. Check that it's on for the other Mac too
+- Clone the work repos into `~/dev` and copy their `.env` files over by hand
+- Keep this Mac awake, logged in and with T3 Code open. To run it without the app open, use `t3 service install`
+
+### 4. Use it from the other Mac
+
+- **New work:** choose the Mac Studio when creating a thread
+- **Existing work:** wait until the thread is idle, then choose "Continue on another machine" from its menu. It asks to link the two Macs the first time. Unpushed commits and uncommitted changes move too, but `.env` files don't
+
+If they don't connect, see T3 Code's [remote access docs](https://github.com/pingdotgg/t3code/blob/main/docs/user/remote-access.md).
 
 ---
 
