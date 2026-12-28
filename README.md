@@ -146,7 +146,7 @@ claude plugin install claude-powerline@claude-powerline
 claude plugin install hyperframes@hyperframes
 ```
 
-- Add the Claude Code MCP servers by hand with `claude mcp add --scope user`. Neither repo saves them. Run `claude mcp list` on the old Mac to see which ones
+- Add the Claude Code MCP servers. `setup` does not do this. Run the commands under "Claude MCP servers" in `~/dev/skills/README.md`, then sign in to the ones that ask
 - Run `./skills.py doctor` to check for anything missing
 
 Do not run `/install` from the Damage Control repo. It adds a second set of hooks.
