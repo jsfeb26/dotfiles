@@ -31,7 +31,7 @@ They only work in `cc` sessions. To change the shortcuts or the rules, edit `cla
 
 ### No permission prompts
 
-Claude edits files and runs commands without asking. The [Damage Control](../README.md#install-claude-code-damage-control) hooks still block dangerous commands. For a session with the normal permission checks, run `claude`.
+Claude edits files and runs commands without asking. The [Damage Control](../README.md#claude-code-and-codex) hooks still block dangerous commands. For a session with the normal permission checks, run `claude`.
 
 [Code](../profiles/.zshrc)
 

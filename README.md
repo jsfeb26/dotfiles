@@ -9,7 +9,7 @@ Already set up? See [what's set up here and how to use it](docs/README.md).
 5. Sign into App Store
 6. Run `bash ~/dotfiles/osx-install.sh {username}`
 7. Change all settings from "jasonstinson" to `{username}
-8. Run `bash ~/dotfiiles/post-install.sh`
+8. Run `bash ~/dotfiles/post-install.sh`
 9. If you get `Zsh detects insecure completion-dependent directories` errors then run:
 
 ```bash
@@ -123,21 +123,33 @@ Host *
 
 - Open vim and run `:PlugInstall`
 
-### Claude Code
+### Claude Code and Codex
 
-#### Install Claude Code Damage Control
+Do this before opening Claude Code for the first time. The `skills` repo is private, so it needs the Github SSH key from above.
 
-- Run `cd ~/dev/claude-code-damage-control && claude`
-- Run `/install`
-- Choose Global Install
-- Choose to Merge into Existing Settings
-- Choose Typescript and Bun setup
-- Continue accepting defaults
+- Run `git clone git@github.com:jsfeb26/skills.git ~/dev/skills`
+- Run `cd ~/dev/skills && ./skills.py setup --all` and paste the Ref and Context7 keys when it asks. This links the Claude settings, [Damage Control](https://github.com/disler/claude-code-damage-control) hooks, agents and skills, and adds the Codex settings
+- Follow "On a second Mac" in `~/dev/skills/README.md`
+- Install the Claude Code plugins:
 
-#### Install Claude Code Agents
+```bash
+claude plugin marketplace add anthropics/claude-plugins-official
+claude plugin marketplace add anthropics/claude-code
+claude plugin marketplace add Owloops/claude-powerline
+claude plugin marketplace add heygen-com/hyperframes
 
-- Run `cd ~/dev/agents && claude`
-- Run `/install` and follow the steps
+claude plugin install figma@claude-plugins-official
+claude plugin install plugin-dev@claude-plugins-official
+claude plugin install skill-creator@claude-plugins-official
+claude plugin install frontend-design@claude-code-plugins
+claude plugin install claude-powerline@claude-powerline
+claude plugin install hyperframes@hyperframes
+```
+
+- Add the Claude Code MCP servers by hand with `claude mcp add --scope user`. Neither repo saves them. Run `claude mcp list` on the old Mac to see which ones
+- Run `./skills.py doctor` to check for anything missing
+
+Do not run `/install` from the Damage Control repo. It adds a second set of hooks.
 
 ### Configure Raycast
 
